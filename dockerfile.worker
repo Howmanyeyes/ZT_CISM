@@ -1,0 +1,6 @@
+FROM python:3.11-slim
+WORKDIR /app
+COPY app /app/app
+COPY worker/worker.py /app/worker.py
+RUN pip install --no-cache-dir sqlalchemy[asyncio] asyncpg aio-pika
+CMD ["python", "/app/worker.py"]
